@@ -38,6 +38,7 @@ catgpt-selenium-tests/
 │               └── codecool/
 │                   └── catgpt/
 │                       ├── BaseTest.java              # Base test class
+│                       ├── ScreenshotOnFailureExtension.java # Attaches screenshots to failed tests
 │                       ├── LoginPageTest.java         # Login tests
 │                       ├── SignupPageTest.java        # Signup tests
 │                       ├── CatBoxPageTest.java        # Cat Box tests
@@ -98,12 +99,32 @@ mvn test -Dtest=LoginPageTest#testValidLogin
 mvn test -Dtest=NavigationTest#testCompleteNavigationFlow
 ```
 
+## Test Reports (Allure)
+
+Every test run writes [Allure](https://allurereport.org/) results to `target/allure-results`.
+When a test fails, a screenshot, the current URL and the page source are attached to it automatically.
+
+### Open the report in your browser
+```bash
+mvn clean test
+mvn allure:serve
+```
+
+### Build a static HTML report
+```bash
+mvn allure:report
+```
+The report is written to `target/site/allure-maven-plugin/index.html`.
+
+The Allure command line is downloaded by Maven on first use, so nothing extra needs installing.
+
 ## Dependencies
 
 - **Selenium WebDriver 4.27.0**: Browser automation
-- **WebDriverManager 5.9.2**: Automatic driver management
+- **WebDriverManager 6.3.3**: Automatic driver management
 - **JUnit 5.11.4**: Testing framework
 - **SLF4J 2.0.16**: Logging
+- **Allure JUnit 5 2.35.6**: Test reporting
 
 ## Test Data Requirements
 

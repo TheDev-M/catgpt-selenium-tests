@@ -3,6 +3,7 @@ package com.codecool.catgpt;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -11,6 +12,7 @@ import java.time.Duration;
 
 import static com.codecool.catgpt.config.TestConfig.*;
 
+@ExtendWith(ScreenshotOnFailureExtension.class)
 public abstract class BaseTest {
     protected WebDriver driver;
     
