@@ -143,6 +143,14 @@ public class CatBoxPage extends BasePage {
                 || !d.findElements(By.xpath("//*[contains(text(), 'No cats here yet')]")).isEmpty());
     }
 
+    public int getCatCardCount() {
+        return driver.findElements(By.cssSelector("[id^='cat-card-']")).size();
+    }
+
+    public void waitForNoCatCards() {
+        wait.until(d -> d.findElements(By.cssSelector("[id^='cat-card-']")).isEmpty());
+    }
+
     public void waitForCatCountGreaterThan(int count) {
         wait.until(d -> d.findElements(By.cssSelector("[id^='cat-card-']")).size() > count);
     }

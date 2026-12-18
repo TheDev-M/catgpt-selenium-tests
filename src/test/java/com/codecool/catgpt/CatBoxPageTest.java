@@ -53,16 +53,17 @@ public class CatBoxPageTest extends BaseTest {
     @Test
     @DisplayName("Should be able to clear search")
     public void testClearSearch() {
-        catBoxPage.searchByName("Test");
-        catBoxPage.waitForSearchResults();
-        int filteredCount = catBoxPage.getDisplayedCatCount();
+        catBoxPage.waitForCatsLoaded();
+        int allCatsCount = catBoxPage.getCatCardCount();
+
+        catBoxPage.searchByName("NoSuchCatXyz");
+        catBoxPage.waitForNoCatCards();
 
         catBoxPage.clearSearch();
-        catBoxPage.waitForSearchResults();
-        int allCatsCount = catBoxPage.getDisplayedCatCount();
+        catBoxPage.waitForCatCountGreaterThan(0);
 
-        assertTrue(allCatsCount >= filteredCount, 
-                "After clearing search, should display all cats");
+        assertEquals(allCatsCount, catBoxPage.getCatCardCount(),
+                "After clearing search, all cats should be displayed again");
     }
     
     @Test
@@ -86,14 +87,17 @@ public class CatBoxPageTest extends BaseTest {
     @DisplayName("Search input should be interactive")
     public void testSearchInputInteraction() {
         assertTrue(catBoxPage.isSearchInputDisplayed(), "Search input should be displayed");
-        catBoxPage.searchByName("TestCat");
-        catBoxPage.waitForSearchResults();
-        catBoxPage.clearSearch();
-        catBoxPage.waitForSearchResults();
-        catBoxPage.searchByName("AnotherCat");
-        catBoxPage.waitForSearchResults();
+        // The test account always has its welcome cat, Bob.
+        catBoxPage.searchByName("Bob");
+        catBoxPage.waitForCatCountGreaterThan(0);
+        assertTrue(catBoxPage.getCatCardCount() > 0, "Searching for 'Bob' should show Bob");
 
-        assertTrue(catBoxPage.getDisplayedCatCount() > 0, 
-                "Should display cat cards after search interactions");
+        catBoxPage.searchByName("NoSuchCatXyz");
+        catBoxPage.waitForNoCatCards();
+        assertEquals(0, catBoxPage.getCatCardCount(), "Searching for a missing name should show no cats");
+
+        catBoxPage.clearSearch();
+        catBoxPage.waitForCatCountGreaterThan(0);
+        assertTrue(catBoxPage.getCatCardCount() > 0, "Clearing the search should bring Bob back");
     }
 }
