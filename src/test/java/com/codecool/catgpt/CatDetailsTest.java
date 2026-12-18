@@ -21,7 +21,7 @@ public class CatDetailsTest extends BaseTest {
     public void setUpCatDetails() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.navigateTo(LOGIN_URL);
-        loginPage.login(TEST_USERNAME, TEST_PASSWORD);
+        loginPage.loginAndWaitForRedirect(TEST_USERNAME, TEST_PASSWORD);
 
         catBoxPage = new CatBoxPage(driver);
         catBoxPage.navigateTo(CATBOX_URL);
