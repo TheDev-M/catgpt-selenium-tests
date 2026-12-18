@@ -10,7 +10,8 @@ public class LoginPage extends BasePage {
     private static final By LOGIN_BUTTON = By.id("login-submit");
     private static final By ERROR_MESSAGE = By.id("login-error");
     private static final By SIGNUP_LINK = By.id("login-signup-link");
-    private static final By TITLE_HEADING = By.id("login-title");
+    // The login <h1> has no id in the app, so it is located by its class.
+    private static final By TITLE_HEADING = By.cssSelector("h1.card-title");
     
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -43,6 +44,15 @@ public class LoginPage extends BasePage {
         enterUsername(username);
         enterPassword(password);
         clickLogin();
+    }
+
+    /**
+     * Logs in and waits until the app has left the login page, so the auth token
+     * is saved before the test navigates anywhere else with driver.get().
+     */
+    public void loginAndWaitForRedirect(String username, String password) {
+        login(username, password);
+        wait.until(d -> !d.getCurrentUrl().contains("/login"));
     }
 
     public boolean isErrorMessageDisplayed() {

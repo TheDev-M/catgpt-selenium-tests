@@ -82,7 +82,7 @@ public class InventoryTest extends BaseTest {
         }
 
         String title = homePage.getInventoryTitle();
-        assertEquals("Inventory", title, "Inventory title should be 'Inventory'");
+        assertEquals("Bag", title, "Inventory title should be 'Bag'");
     }
 
     @Test

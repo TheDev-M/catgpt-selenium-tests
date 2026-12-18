@@ -6,6 +6,10 @@ import com.codecool.catgpt.pages.SignupPage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 import java.util.Random;
 
 import static com.codecool.catgpt.config.TestConfig.*;
@@ -27,9 +31,11 @@ public class EndToEndTest extends BaseTest {
         signupPage.signup(uniqueUsername, "E2E test user", password, password);
 
         HomePage homePage = new HomePage(driver);
-        assertTrue(homePage.isAtHomePage(), "Should be on home page after signup");
+        assertTrue(homePage.waitUntilAtHomePage(), "Should be on home page after signup");
 
         homePage.clickLogout();
+        new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT))
+                .until(ExpectedConditions.urlContains("/login"));
 
         assertTrue(getCurrentUrl().contains("/login"),
                 "Should redirect to login page after logout");
@@ -37,7 +43,7 @@ public class EndToEndTest extends BaseTest {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.login(uniqueUsername, password);
 
-        assertTrue(homePage.isAtHomePage(), "Should be on home page after login");
+        assertTrue(homePage.waitUntilAtHomePage(), "Should be on home page after login");
     }
     
     @Test

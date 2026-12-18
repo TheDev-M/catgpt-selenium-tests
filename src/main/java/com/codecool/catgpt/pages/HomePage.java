@@ -66,7 +66,17 @@ public class HomePage extends BasePage {
 
     public String getDisplayedUsername() {
         String fullText = getText(USERNAME_DISPLAY);
-        return fullText.replace("Logged in as ", "").trim();
+        // The app shows "Hey, <name> 👋"
+        return fullText.replaceFirst("^Hey,\\s*", "").replace("👋", "").trim();
+    }
+
+    public boolean waitUntilAtHomePage() {
+        try {
+            wait.until(d -> isAtHomePage());
+            return true;
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return false;
+        }
     }
 
     public boolean isAtHomePage() {

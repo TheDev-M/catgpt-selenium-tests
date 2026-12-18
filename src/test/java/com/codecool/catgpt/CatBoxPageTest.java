@@ -19,7 +19,7 @@ public class CatBoxPageTest extends BaseTest {
     public void setUpCatBoxPage() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.navigateTo(LOGIN_URL);
-        loginPage.login(TEST_USERNAME, TEST_PASSWORD);
+        loginPage.loginAndWaitForRedirect(TEST_USERNAME, TEST_PASSWORD);
 
         catBoxPage = new CatBoxPage(driver);
         catBoxPage.navigateTo(CATBOX_URL);

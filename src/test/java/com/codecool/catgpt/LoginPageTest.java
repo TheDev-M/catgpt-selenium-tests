@@ -41,7 +41,7 @@ public class LoginPageTest extends BaseTest {
 
         assertTrue(loginPage.isErrorMessageDisplayed(),
                 "Error message should be displayed for invalid credentials");
-        assertEquals("Invalid username or password.", loginPage.getErrorMessage(),
+        assertEquals("Wrong username or password.", loginPage.getErrorMessage(),
                 "Error message should match expected text");
     }
 

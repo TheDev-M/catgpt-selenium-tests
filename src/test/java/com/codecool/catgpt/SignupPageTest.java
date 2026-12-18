@@ -27,8 +27,8 @@ public class SignupPageTest extends BaseTest {
     @DisplayName("Signup page should load successfully")
     public void testSignupPageLoads() {
         assertTrue(signupPage.isTitleDisplayed(), "Signup page title should be displayed");
-        assertTrue(signupPage.getTitleText().contains("Create your account"), 
-                "Title should contain 'Create your account'");
+        assertTrue(signupPage.getTitleText().contains("Join the cat family"), 
+                "Title should contain 'Join the cat family'");
     }
     
     @Test
@@ -45,7 +45,7 @@ public class SignupPageTest extends BaseTest {
 
         assertTrue(signupPage.isErrorMessageDisplayed(),
                 "Error message should be displayed when passwords don't match");
-        assertEquals("Passwords do not match.", signupPage.getErrorMessage(),
+        assertEquals("Those passwords don't match.", signupPage.getErrorMessage(),
                 "Error message should indicate password mismatch");
     }
 
