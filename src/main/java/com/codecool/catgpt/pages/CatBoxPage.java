@@ -134,6 +134,19 @@ public class CatBoxPage extends BasePage {
         return driver.findElements(By.cssSelector("[data-cat-name]")).size();
     }
 
+    /**
+     * Waits until the cat list has loaded: either cat cards or the empty-state text is shown
+     * (the page shows a skeleton grid while it fetches the cats).
+     */
+    public void waitForCatsLoaded() {
+        wait.until(d -> !d.findElements(By.cssSelector("[id^='cat-card-']")).isEmpty()
+                || !d.findElements(By.xpath("//*[contains(text(), 'No cats here yet')]")).isEmpty());
+    }
+
+    public void waitForCatCountGreaterThan(int count) {
+        wait.until(d -> d.findElements(By.cssSelector("[id^='cat-card-']")).size() > count);
+    }
+
     public void waitForSearchResults() {
         wait.until(driver -> {
             List<WebElement> catCards = driver.findElements(By.cssSelector("[data-cat-name]"));
