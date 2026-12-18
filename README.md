@@ -1,161 +1,137 @@
-# CatGPT Selenium Test Suite
+<div align="center">
 
-This project contains automated Selenium tests for the CatGPT application using the Page Object Model (POM) design pattern.
+# 🐱 CatGPT Selenium Test Suite
 
-## Prerequisites
+**End-to-end UI tests for the [CatGPT](https://github.com/TheDev-M/catgpt) app, with Allure reports and screenshots on failure.**
 
-- Java 21 or higher
-- Maven 3.6 or higher
-- Firefox browser installed
-- CatGPT application running on `http://localhost:3000`
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4.27-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit-5.11-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-3.6+-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![Firefox](https://img.shields.io/badge/Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)
+![Allure](https://img.shields.io/badge/Allure-Reports-FF5C00?style=for-the-badge)
 
-## Related Repository
+**54 tests** · **9 test classes** · **Page Object Model**
 
-- **CatGPT Application**: https://github.com/TheDev-M/catgpt
+[⚡ Quick start](#-quick-start) · [▶️ Running tests](#️-running-tests) · [📊 Reports](#-test-reports-allure) · [🛠️ Troubleshooting](#️-troubleshooting)
 
-## Project Structure
+</div>
 
-```
-catgpt-selenium-tests/
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/
-│   │           └── codecool/
-│   │               └── catgpt/
-│   │                   ├── config/
-│   │                   │   └── TestConfig.java        # Configuration constants
-│   │                   └── pages/
-│   │                       ├── BasePage.java          # Base POM class
-│   │                       ├── LoginPage.java         # Login page POM
-│   │                       ├── SignupPage.java        # Signup page POM
-│   │                       ├── HomePage.java          # Home page POM
-│   │                       ├── CatBoxPage.java        # Cat Box page POM
-│   │                       └── CatDeatilsPage.java    # Cat Details page POM
-│   └── test/
-│       └── java/
-│           └── com/
-│               └── codecool/
-│                   └── catgpt/
-│                       ├── BaseTest.java              # Base test class
-│                       ├── ScreenshotOnFailureExtension.java # Attaches screenshots to failed tests
-│                       ├── LoginPageTest.java         # Login tests
-│                       ├── SignupPageTest.java        # Signup tests
-│                       ├── CatBoxPageTest.java        # Cat Box tests
-│                       ├── CatDetailsTest.java        # Cat Details tests
-│                       ├── InventoryTest.java         # Inventory tests
-│                       ├── CatCatchingTest.java       # Cat Cathing tests
-│                       ├── ItemCathingTest.java       # Item Catching tests
-│                       ├── NavigationTest.java        # Navigation tests
-│                       └── EndToEndTest.java          # E2E tests
-└── pom.xml
-```
+---
 
-## Selector Strategy
+## ⚡ Quick start
 
-The Page Object Models use **ID-based selectors** for maximum stability and clarity.
+> [!IMPORTANT]
+> The **CatGPT app must be running on `http://localhost:3000`** before you start the tests, and a test user `testuser` / `Test1234!` must exist.
 
-### ID-Based Approach:
-All critical elements in the CatGPT frontend have been given unique `id` attributes specifically for testing:
-
-**Benefits:**
-1. **Fast and Reliable** – ID selectors are the fastest CSS selectors
-2. **Unique** – IDs are guaranteed to be unique on each page
-3. **Stable** – Resistant to CSS/styling changes
-4. **Clear** - Descriptive IDs make tests self-documenting
-5. **Maintainable** – Easy to find and update
-
-## Configuration
-
-Update `TestConfig.java` to modify:
-- **BASE_URL**: Application base URL (default: `http://localhost:3000`)
-- **LOGIN_URL**: Login page URL
-- **SIGNUP_URL**: Signup page URL
-- **HOME_URL**: Home page URL
-- **CATBOX_URL**: Cat Box page URL
-- **TEST_USERNAME**: Username for existing test user
-- **TEST_PASSWORD**: Password for existing test user
-- **Timeouts**: Implicit, explicit, and page load timeouts
-
-## Running Tests
-
-### Run all tests
 ```bash
+# 1. Clone
+git clone https://github.com/TheDev-M/catgpt-selenium-tests.git
+cd catgpt-selenium-tests
+
+# 2. Run every test
 mvn clean test
-```
 
-### Run specific test class
-```bash
-mvn test -Dtest=LoginPageTest
-mvn test -Dtest=SignupPageTest
-mvn test -Dtest=CatBoxPageTest
-mvn test -Dtest=NavigationTest
-mvn test -Dtest=EndToEndTest
-```
-
-### Run specific test method
-```bash
-mvn test -Dtest=LoginPageTest#testValidLogin
-mvn test -Dtest=NavigationTest#testCompleteNavigationFlow
-```
-
-## Test Reports (Allure)
-
-Every test run writes [Allure](https://allurereport.org/) results to `target/allure-results`.
-When a test fails, a screenshot, the current URL and the page source are attached to it automatically.
-
-### Open the report in your browser
-```bash
-mvn clean test
+# 3. Open the Allure report in your browser
 mvn allure:serve
 ```
 
-### Build a static HTML report
+That's it. Firefox's driver and the Allure CLI are downloaded automatically on first run.
+
+---
+
+## ✅ Prerequisites
+
+| Tool | Version | Notes |
+|------|---------|-------|
+| ☕ **JDK** | 21+ | e.g. [Eclipse Temurin](https://adoptium.net/). Set `JAVA_HOME`. |
+| 📦 **Maven** | 3.6+ | [Download](https://maven.apache.org/download.cgi) and add its `bin` folder to `PATH`. |
+| 🦊 **Firefox** | latest | The driver is handled by WebDriverManager. |
+| 🐱 **CatGPT app** | — | Running at `http://localhost:3000` ([repo](https://github.com/TheDev-M/catgpt)). |
+
+<details>
+<summary>🪟 <b>Windows setup tips</b></summary>
+
+1. Install a JDK 21 (the Temurin installer can set `JAVA_HOME` for you).
+2. Unzip Maven, e.g. to `C:\tools\apache-maven`, and add `C:\tools\apache-maven\bin` to your `Path` environment variable.
+3. Open a **new** terminal and check:
+   ```powershell
+   java -version
+   mvn -v
+   ```
+4. In PowerShell, quote test selectors that contain `#`:
+   ```powershell
+   mvn test "-Dtest=LoginPageTest#testValidLogin"
+   ```
+
+</details>
+
+---
+
+## ▶️ Running tests
+
+| What | Command |
+|------|---------|
+| All tests | `mvn clean test` |
+| One class | `mvn test -Dtest=LoginPageTest` |
+| One method | `mvn test -Dtest=LoginPageTest#testValidLogin` |
+
+### 🧪 What's covered
+
+| Test class | Tests | Covers |
+|------------|:-----:|--------|
+| `SignupPageTest` | 10 | Sign-up form, validation |
+| `LoginPageTest` | 8 | Login, invalid credentials |
+| `CatBoxPageTest` | 7 | Cat Box page |
+| `CatCatchingTest` | 6 | Catching running cats |
+| `CatDetailsTest` | 6 | Cat details page |
+| `InventoryTest` | 5 | Inventory drawer |
+| `ItemCatchingTest` | 5 | Catching falling items |
+| `NavigationTest` | 4 | Moving between pages |
+| `EndToEndTest` | 3 | Full journeys (Signup → Login → Logout) |
+
+---
+
+## 📊 Test reports (Allure)
+
+Every run writes [Allure](https://allurereport.org/) results to `target/allure-results`.
+
+> [!TIP]
+> When a test fails, a **screenshot**, the **current URL** and the **page source** are attached to it automatically.
+
 ```bash
-mvn allure:report
+mvn allure:serve     # build the report and open it in your browser
+mvn allure:report    # static HTML in target/site/allure-maven-plugin/index.html
 ```
-The report is written to `target/site/allure-maven-plugin/index.html`.
 
-The Allure command line is downloaded by Maven on first use, so nothing extra needs installing.
+---
 
-## Dependencies
+## ⚙️ Configuration
 
-- **Selenium WebDriver 4.27.0**: Browser automation
-- **WebDriverManager 6.3.3**: Automatic driver management
-- **JUnit 5.11.4**: Testing framework
-- **SLF4J 2.0.16**: Logging
-- **Allure JUnit 5 2.35.6**: Test reporting
+All settings live in [`TestConfig.java`](src/main/java/com/codecool/catgpt/config/TestConfig.java):
 
-## Test Data Requirements
+| Setting | Default |
+|---------|---------|
+| `BASE_URL` | `http://localhost:3000` |
+| `TEST_USERNAME` / `TEST_PASSWORD` | `testuser` / `Test1234!` |
+| `IMPLICIT_WAIT` / `EXPLICIT_WAIT` / `PAGE_LOAD_TIMEOUT` | `10` / `15` / `30` seconds |
 
-Before running tests, ensure:
-1. The CatGPT application is running on `http://localhost:3000`
-2. A test user exists with credentials defined in `TestConfig.java`:
-   - Username: `testuser`
-   - Password: `Test1234!`
-3. The application database is accessible and functioning
-4. The backend API is running and responding
+---
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
-### FirefoxDriver issues
-- WebDriverManager automatically downloads the correct FirefoxDriver version
-- Ensure Firefox browser is installed and up to date
+| Problem | Fix |
+|---------|-----|
+| Most tests fail at once | Check the app runs on `http://localhost:3000`, the backend is up, and `testuser` exists. |
+| `mvn` / `java` not recognized | Add Maven's `bin` to `PATH`, set `JAVA_HOME`, open a new terminal. |
+| Firefox / driver errors | Update Firefox; the driver downloads on first run, so stay online. |
+| Element not found | The frontend's `id`s changed: update the page object in `src/main/java/.../pages`. |
+| Timeouts | Raise the waits in `TestConfig.java`. |
 
-### Test failures
-- Verify the CatGPT application is running on `http://localhost:3000`
-- Check that the BASE_URL in TestConfig matches your setup
-- Ensure test credentials are valid (create test user if needed)
-- Check browser console for JavaScript errors
-- Verify backend API is running
+---
 
-### Selector issues
-- The selectors are based on the actual frontend code
-- If frontend changes, selectors may need updates
-- Check browser DevTools to verify element attributes
-- Use `aria-label`, `autocomplete`, and `type` attributes when available
+<div align="center">
 
-### Timeout issues
-- Increase timeout values in `TestConfig.java` if needed
-- Check network speed and application performance
-- Verify backend API response times
+Made with 🐾 for **[CatGPT](https://github.com/TheDev-M/catgpt)**
+
+</div>
