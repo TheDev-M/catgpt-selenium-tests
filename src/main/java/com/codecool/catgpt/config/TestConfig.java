@@ -10,6 +10,10 @@ public class TestConfig {
     public static final int IMPLICIT_WAIT = 10;
     public static final int EXPLICIT_WAIT = 15;
     public static final int PAGE_LOAD_TIMEOUT = 30;
+    // With the app's default config the first running cat spawns 2-5 minutes after the
+    // home page mounts. Set VITE_RUN_MIN_INTERVAL_MS / VITE_RUN_MAX_INTERVAL_MS in
+    // catgpt/frontend/.env to make it appear faster during test runs.
+    public static final int RUNNING_CAT_TIMEOUT = 330;
 
     public static final String TEST_USERNAME = "testuser";
     public static final String TEST_PASSWORD = "Test1234!";

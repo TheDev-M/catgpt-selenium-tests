@@ -1,7 +1,12 @@
 package com.codecool.catgpt.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 
 public class HomePage extends BasePage {
@@ -153,7 +158,15 @@ public class HomePage extends BasePage {
     
 
     public void clickRunningCat() {
-        clickElement(RUNNING_CAT);
+        WebElement cat = wait.until(ExpectedConditions.presenceOfElementLocated(RUNNING_CAT));
+        try {
+            cat.click();
+        } catch (ElementNotInteractableException
+                 | MoveTargetOutOfBoundsException e) {
+            // The cat is animated and stays parked off-screen after its run,
+            // so a native click can miss it. Fire the click event directly.
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", cat);
+        }
     }
 
 

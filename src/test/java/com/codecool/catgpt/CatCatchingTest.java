@@ -3,6 +3,7 @@ package com.codecool.catgpt;
 import com.codecool.catgpt.pages.CatBoxPage;
 import com.codecool.catgpt.pages.HomePage;
 import com.codecool.catgpt.pages.LoginPage;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -25,7 +26,7 @@ public class CatCatchingTest extends BaseTest {
     public void setUpCatCatching() {
         LoginPage loginPage = new LoginPage(driver);
         loginPage.navigateTo(LOGIN_URL);
-        loginPage.login(TEST_USERNAME, TEST_PASSWORD);
+        loginPage.loginAndWaitForRedirect(TEST_USERNAME, TEST_PASSWORD);
 
         homePage = new HomePage(driver);
         catBoxPage = new CatBoxPage(driver);
@@ -66,43 +67,38 @@ public class CatCatchingTest extends BaseTest {
     @Test
     @DisplayName("Should be able to save caught cat with valid nickname")
     public void testSaveCaughtCatWithValidNickname() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-        
+        // Count the cats first, once the CatBox has finished loading them.
+        homePage.clickCatBoxButton();
+        catBoxPage.waitForPageLoad();
+        catBoxPage.waitForCatsLoaded();
+        int initialCount = catBoxPage.getAllCatIds().size();
+
+        // Back on the home page the spawn timer starts again; wait for a cat.
+        catBoxPage.clickHomeButton();
+        homePage.waitForPageLoad();
+        WebDriverWait catWait = new WebDriverWait(driver, Duration.ofSeconds(RUNNING_CAT_TIMEOUT));
         try {
-            wait.until(driver -> homePage.isRunningCatDisplayed());
-            homePage.clickRunningCat();
-
-            wait.until(driver -> homePage.isCaughtCatModalDisplayed());
-
-            if (!homePage.isCaughtCatModalDisplayed()) {
-                System.out.println("Modal did not appear - skipping test");
-                return;
-            }
-
-            homePage.clickCatBoxButton();
-            List<String> initialCats = catBoxPage.getAllCatIds();
-            int initialCount = initialCats.size();
-
-            catBoxPage.clickHomeButton();
-
-            wait.until(driver -> homePage.isRunningCatDisplayed());
-
-            String uniqueNickname = "TestCat" + System.currentTimeMillis();
-            homePage.catchAndSaveCat(uniqueNickname);
-
-            wait.until(driver -> !homePage.isCaughtCatModalDisplayed());
-
-            homePage.clickCatBoxButton();
-
-            List<String> finalCats = catBoxPage.getAllCatIds();
-            int finalCount = finalCats.size();
-
-            assertTrue(finalCount > initialCount, 
-                    "Cat count should increase after catching a cat");
-
+            catWait.until(driver -> homePage.isRunningCatDisplayed());
         } catch (TimeoutException e) {
-            System.out.println("Skipping test - running cat did not appear");
+            Assumptions.abort("No running cat appeared within " + RUNNING_CAT_TIMEOUT + " seconds");
         }
+
+        // The nickname input allows at most 16 characters.
+        String uniqueNickname = "Tc" + (System.currentTimeMillis() % 1_000_000_000L);
+        homePage.catchAndSaveCat(uniqueNickname);
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(EXPLICIT_WAIT));
+        wait.until(driver -> !homePage.isCaughtCatModalDisplayed());
+        assertFalse(homePage.isCaughtCatErrorDisplayed(), "Saving the caught cat should not show an error");
+
+        homePage.clickCatBoxButton();
+        catBoxPage.waitForPageLoad();
+        catBoxPage.waitForCatCountGreaterThan(initialCount);
+
+        assertTrue(catBoxPage.getAllCatIds().size() > initialCount,
+                "Cat count should increase after catching a cat");
+        assertFalse(catBoxPage.getCatCardsByName(uniqueNickname).isEmpty(),
+                "The saved cat should be listed in the CatBox");
     }
     
     @Test
